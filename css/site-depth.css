@@ -1,0 +1,439 @@
+/* Quiet Light — tactile depth (daylight sunbeams + opal device stage).
+   Pure CSS. No WebGL. Homepage only (.page-home). */
+
+/* ── Sticky header: frosted linen ── */
+.site-header {
+  background: rgba(251, 249, 244, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(122, 101, 64, 0.10);
+}
+
+/* ── Hero canvas ── */
+.ql-hero-canvas {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 680px 520px at 78% 18%, rgba(242, 216, 172, 0.52) 0%, rgba(242, 216, 172, 0.14) 48%, transparent 74%),
+    radial-gradient(ellipse 520px 440px at 18% 42%, rgba(235, 222, 198, 0.45) 0%, transparent 70%),
+    linear-gradient(165deg, #FBF9F4 0%, #F7F3EA 52%, #F4EFE4 100%);
+  margin-inline: -20px;
+  padding: 8px 20px 36px;
+}
+
+@media (min-width: 768px) {
+  .ql-hero-canvas {
+    margin-inline: calc(-1 * var(--site-gutter, 40px));
+    padding-inline: var(--site-gutter, 40px);
+    padding-top: 12px;
+    padding-bottom: 40px;
+  }
+}
+
+.ql-sunbeam-1,
+.ql-sunbeam-2 {
+  position: absolute;
+  pointer-events: none;
+  transform: rotate(22deg);
+  z-index: 0;
+}
+
+.ql-sunbeam-1 {
+  top: -120px;
+  right: 110px;
+  width: 280px;
+  height: 780px;
+  background: linear-gradient(180deg, rgba(255, 248, 232, 0.55) 0%, rgba(255, 246, 225, 0.18) 55%, transparent 100%);
+  filter: blur(26px);
+}
+
+.ql-sunbeam-2 {
+  top: -100px;
+  right: -40px;
+  width: 170px;
+  height: 680px;
+  background: linear-gradient(180deg, rgba(246, 216, 162, 0.34) 0%, rgba(246, 216, 162, 0.06) 60%, transparent 100%);
+  filter: blur(22px);
+}
+
+.ql-hero-canvas > .hero,
+.ql-hero-canvas > .typing {
+  position: relative;
+  z-index: 1;
+}
+
+.page-home .hero .app-icon {
+  border-radius: 22%;
+  box-shadow:
+    0 1px 2px rgba(52, 40, 24, 0.12),
+    0 10px 24px rgba(84, 65, 40, 0.18),
+    0 20px 40px rgba(122, 101, 64, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(110, 90, 65, 0.22);
+}
+
+/* ── Opal device stage ── */
+.device-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 6px;
+}
+
+.device-pedestal-shadow {
+  position: absolute;
+  bottom: 34px;
+  width: min(310px, 82%);
+  height: 46px;
+  background: radial-gradient(ellipse at center, rgba(78, 58, 32, 0.24) 0%, rgba(78, 58, 32, 0.08) 52%, transparent 76%);
+  filter: blur(12px);
+  transform: rotate(-2deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.phone-3d {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 100%);
+  border-radius: 40px;
+  padding: 10px;
+  background: linear-gradient(145deg, #ECE5D8 0%, #D5C9B6 38%, #B9AA93 100%);
+  box-shadow:
+    -12px 26px 46px rgba(62, 46, 24, 0.18),
+    -3px 8px 16px rgba(62, 46, 24, 0.10),
+    0 1px 2px rgba(62, 46, 24, 0.12),
+    inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.85),
+    inset -2px -2px 4px rgba(105, 86, 60, 0.32);
+  transform: none;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 860px) {
+  .phone-3d {
+    transform: perspective(1000px) rotateY(-8deg) rotateX(4deg) rotateZ(1deg);
+  }
+}
+
+.phone-screen.typing-card {
+  background:
+    radial-gradient(ellipse 260px 190px at 50% 18%, rgba(236, 214, 176, 0.52) 0%, transparent 70%),
+    linear-gradient(180deg, #FAF7F0 0%, #F5F0E6 100%);
+  border-radius: 31px;
+  padding: 14px 18px 18px;
+  border: 1px solid rgba(122, 101, 64, 0.14);
+  box-shadow: inset 0 1px 3px rgba(60, 48, 30, 0.06);
+}
+
+.phone-notch {
+  width: 78px;
+  height: 18px;
+  background: #1C1A18;
+  border-radius: 999px;
+  margin: 0 auto 14px;
+}
+
+.phone-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.phone-orb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 34% 30%, #FFFDF7 0%, #F2DFB4 34%, #C8A56F 74%, #9A7B4B 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.phone-topbar-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2B2722;
+}
+
+.phone-example-pill {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #7A6540;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(122, 101, 64, 0.16);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.phone-screen .typing-entry {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(122, 101, 64, 0.14);
+  border-radius: 16px 16px 4px 16px;
+  padding: 11px 13px;
+  box-shadow: 0 4px 12px rgba(68, 52, 30, 0.06), inset 0 1px 0 #FFFFFF;
+  color: #1A1A1A;
+}
+
+.phone-screen .typing-reply {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2B2722;
+  background: transparent;
+  border-radius: 0;
+  padding: 8px 4px 2px;
+}
+
+.phone-screen .typing-reply-name {
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.phone-composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.phone-composer-pill {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: #57544E;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(122, 101, 64, 0.14);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.phone-send {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #7A6540;
+  color: #FBF9F4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.device-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.device-caption .typing-label {
+  margin: 0;
+  text-align: center;
+}
+
+.device-caption .typing-control {
+  margin: 0;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.device-caption .typing-control:focus-visible {
+  outline: 2px solid #7A6540;
+  outline-offset: 3px;
+}
+
+/* ── Companion cards + orbs ── */
+.page-home .companion-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow:
+    0 1px 2px rgba(52, 40, 24, 0.05),
+    0 10px 24px rgba(74, 58, 36, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.page-home .companion-card--light {
+  background: linear-gradient(155deg, #FCF8F0 0%, #F4ECDD 100%);
+  border: 1px solid rgba(200, 165, 111, 0.34);
+}
+
+.page-home .companion-card--sun {
+  background: linear-gradient(155deg, #FDF6E8 0%, #F5E5C7 100%);
+  border: 1px solid rgba(224, 122, 40, 0.28);
+}
+
+.page-home .companion-card--moon {
+  background: linear-gradient(155deg, #F7F5FA 0%, #EAE5F3 100%);
+  border: 1px solid rgba(154, 140, 201, 0.30);
+}
+
+.comp-orb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.comp-orb--light {
+  background: radial-gradient(circle at 32% 28%, #FFFDF8 0%, #F2DFB4 34%, #C8A56F 74%, #957647 100%);
+  box-shadow: 0 6px 14px rgba(168, 134, 82, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.92);
+}
+
+.comp-orb--sun {
+  background: radial-gradient(circle at 32% 28%, #FFF9E4 0%, #F6C77A 34%, #ED8E3A 74%, #B55918 100%);
+  box-shadow: 0 6px 14px rgba(214, 116, 38, 0.34), inset 0 2px 3px rgba(255, 250, 232, 0.92);
+}
+
+.comp-orb--moon {
+  background: radial-gradient(circle at 32% 28%, #FDFBFF 0%, #D4CBE8 34%, #9A8CC9 74%, #6D5F9C 100%);
+  box-shadow: 0 6px 14px rgba(126, 114, 176, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.92);
+}
+
+.comp-card-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 64em) {
+  .ql-hero-canvas {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+    align-items: center;
+    margin-inline: calc(-1 * clamp(32px, 4vw, 64px));
+    padding-inline: clamp(32px, 4vw, 64px);
+    padding-top: 16px;
+    padding-bottom: 48px;
+  }
+
+  .page-home .companion-card {
+    padding: 28px 28px 24px;
+    border-radius: 20px;
+  }
+
+  .page-home .companion-card .companion-plan {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 63.99em) {
+  .ql-hero-canvas {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 859px) {
+  .page-home .companion-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-home .companion-card {
+    padding: 14px 16px;
+  }
+}
+
+@media print {
+  .ql-sunbeam-1,
+  .ql-sunbeam-2,
+  .device-pedestal-shadow {
+    display: none;
+  }
+  .phone-3d {
+    transform: none;
+    box-shadow: none;
+  }
+  .page-home .companion-card {
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* ── Hover lift (fine pointer, motion allowed) ── */
+@media (hover: hover) and (pointer: fine) {
+  html.motion-ok:not(.motion-paused) .companion-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 2px rgba(52, 40, 24, 0.05),
+      0 14px 30px rgba(74, 58, 36, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  }
+
+  @media (min-width: 860px) {
+    html.motion-ok:not(.motion-paused) .phone-3d:hover {
+      transform: perspective(1000px) rotateY(-5deg) rotateX(2deg) rotateZ(0.5deg);
+    }
+  }
+}
+
+@keyframes ql-sunbeam-breath {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+html.motion-ok:not(.motion-paused) .ql-sunbeam-1,
+html.motion-ok:not(.motion-paused) .ql-sunbeam-2 {
+  animation: ql-sunbeam-breath 18s ease-in-out infinite;
+}
+
+/* Pause control: keep rest pose, no hover tilt/lift, no sunbeam drift */
+html.motion-paused .ql-sunbeam-1,
+html.motion-paused .ql-sunbeam-2 {
+  animation: none;
+}
+
+html.motion-paused .phone-3d,
+html.motion-paused .companion-card {
+  transition: none;
+}
+
+html.motion-paused .companion-card:hover {
+  transform: none;
+}
+
+@media (min-width: 860px) {
+  html.motion-paused .phone-3d:hover {
+    transform: perspective(1000px) rotateY(-8deg) rotateX(4deg) rotateZ(1deg);
+  }
+}
+
+@media (min-width: 860px) {
+  .ql-hero-canvas .typing {
+    padding: 12px 8px 8px;
+  }
+}
+
+/* Reduced motion: no ambient motion or hover transforms */
+@media (prefers-reduced-motion: reduce) {
+  .ql-sunbeam-1,
+  .ql-sunbeam-2 {
+    animation: none !important;
+  }
+
+  .phone-3d,
+  .phone-3d:hover,
+  .companion-card,
+  .companion-card:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}

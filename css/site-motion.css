@@ -148,6 +148,11 @@ html.js.motion-ok .typing-control { display: inline-flex; align-items: center; }
   .icon-aura .app-icon, .icon-aura img, .store-cta, .site-brand-icon { transition: none; }
   .icon-aura:hover .app-icon, .icon-aura:hover img, .site-brand:hover .site-brand-icon,
   .site-social-link:hover, .store-cta:hover, .whats-new-btn:hover { transform: none; }
+  .ql-sunbeam-1, .ql-sunbeam-2 { animation: none !important; }
+  .phone-3d, .phone-3d:hover, .companion-card, .companion-card:hover {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 @media (min-width: 960px) {

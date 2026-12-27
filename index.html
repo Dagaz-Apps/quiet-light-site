@@ -38,8 +38,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="1024x1024" href="/images/favicon.png" />
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/css/site-nav.css?v=20261223">
-  <link rel="stylesheet" href="/css/site-motion.css?v=20261029">
+  <link rel="stylesheet" href="/css/site-nav.css?v=20261225">
+  <link rel="stylesheet" href="/css/site-motion.css?v=20261225">
   <script>(function(d){d.classList.add("js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion-ok")}catch(e){}})(document.documentElement);</script>
  
   <title>Quiet Light — A quiet place to write — and be met</title>
@@ -1118,6 +1118,7 @@
       .store-cta { height: auto; min-height: 48px; padding-block: 8px; text-align: center; }
     }
   </style>
+  <link rel="stylesheet" href="/css/site-depth.css?v=20261225">
 </head>
 <body class="page-home">
   <div id="root">
@@ -1125,54 +1126,84 @@
       <div class="ql-ambient ql-ambient--lantern" aria-hidden="true"></div>
       <div class="wrapper">
         <div class="content" id="content">
-          <section class="hero" aria-label="Quiet Light">
-            <div class="icon-aura" data-ql-glow>
-              <img src="/images/icon-256.png" alt="Quiet Light App Icon" class="app-icon" width="128" height="128" />
-            </div>
-            <h1>Quiet Light</h1>
-            <p class="tagline">Gentle presence for stillness</p>
-            <p class="lede">
-              A quiet place to write what's on your mind — and be met, not managed.
-            </p>
-            <button class="ql-motion-toggle" type="button" aria-pressed="false">Pause motion</button>
-          </section>
-
-          <section class="typing" aria-labelledby="typing-heading">
-            <h2 id="typing-heading" class="ql-rise">Write, and be met</h2>
-            <div class="typing-card">
-              <p class="typing-label">Example — not a real conversation</p>
-              <div class="typing-stage" aria-hidden="true">
-                <div class="typing-layer typing-ghost">
-                  <p class="typing-entry">I don't really know what I'm feeling tonight. Tired, I think, and a little far from everything.</p>
-                  <p class="typing-reply"><span class="typing-reply-name">Quiet Light</span>Tired, and a little far away. That's alright to sit with. You don't need to name it tonight. I'm here if you want to write a little more.</p>
-                </div>
-                <div class="typing-layer typing-live">
-                  <p class="typing-entry"><span class="typing-entry-text">I don't really know what I'm feeling tonight. Tired, I think, and a little far from everything.</span></p>
-                  <p class="typing-reply"><span class="typing-reply-name">Quiet Light</span>Tired, and a little far away. That's alright to sit with. You don't need to name it tonight. I'm here if you want to write a little more.</p>
-                </div>
+          <div class="ql-hero-canvas">
+            <div class="ql-sunbeam-1" aria-hidden="true"></div>
+            <div class="ql-sunbeam-2" aria-hidden="true"></div>
+            <section class="hero" aria-label="Quiet Light">
+              <div class="icon-aura" data-ql-glow>
+                <img src="/images/icon-256.png" alt="Quiet Light App Icon" class="app-icon" width="128" height="128" />
               </div>
-              <p class="ql-sr-only">Example entry: I don't really know what I'm feeling tonight. Tired, I think, and a little far from everything. Quiet Light: Tired, and a little far away. That's alright to sit with. You don't need to name it tonight. I'm here if you want to write a little more.</p>
-              <button class="typing-control" type="button">Show full text</button>
-            </div>
-          </section>
+              <h1>Quiet Light</h1>
+              <p class="tagline">Gentle presence for stillness</p>
+              <p class="lede">
+                A quiet place to write what's on your mind — and be met, not managed.
+              </p>
+              <button class="ql-motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+            </section>
+
+            <section class="typing" aria-labelledby="typing-heading">
+              <h2 id="typing-heading" class="ql-rise">Write, and be met</h2>
+              <div class="device-stage">
+                <div class="device-pedestal-shadow" aria-hidden="true"></div>
+                <div class="phone-3d">
+                  <div class="phone-screen typing-card">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-topbar" aria-hidden="true">
+                      <span class="phone-orb"></span>
+                      <span class="phone-topbar-label">Quiet Light</span>
+                      <span class="phone-example-pill">Example</span>
+                    </div>
+                    <div class="typing-stage" aria-hidden="true">
+                      <div class="typing-layer typing-ghost">
+                        <p class="typing-entry">I don't really know what I'm feeling tonight. Tired, I think, and a little far from everything.</p>
+                        <p class="typing-reply"><span class="typing-reply-name">Quiet Light</span>Tired, and a little far away. That's alright to sit with. You don't need to name it tonight. I'm here if you want to write a little more.</p>
+                      </div>
+                      <div class="typing-layer typing-live">
+                        <p class="typing-entry"><span class="typing-entry-text">I don't really know what I'm feeling tonight. Tired, I think, and a little far from everything.</span></p>
+                        <p class="typing-reply"><span class="typing-reply-name">Quiet Light</span>Tired, and a little far away. That's alright to sit with. You don't need to name it tonight. I'm here if you want to write a little more.</p>
+                      </div>
+                    </div>
+                    <div class="phone-composer" aria-hidden="true">
+                      <span class="phone-composer-pill">Write what's here...</span>
+                      <span class="phone-send">↑</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="device-caption">
+                  <p class="typing-label">Example — not a real conversation</p>
+                  <button class="typing-control" type="button">Show full text</button>
+                </div>
+                <p class="ql-sr-only">Example entry: I don't really know what I'm feeling tonight. Tired, I think, and a little far from everything. Quiet Light: Tired, and a little far away. That's alright to sit with. You don't need to name it tonight. I'm here if you want to write a little more.</p>
+              </div>
+            </section>
+          </div>
 
           <section class="companions" aria-labelledby="companions-heading">
             <h2 id="companions-heading" class="ql-rise">Three companions</h2>
             <ul class="companion-list">
               <li class="companion-card companion-card--light">
-                <h3>Quiet Light</h3>
-                <p class="companion-desc">Clear and minimal.</p>
-                <p class="companion-plan"><span class="nowrap">Free ·</span> <span class="nowrap">Also in Premium</span></p>
+                <div class="comp-orb comp-orb--light" aria-hidden="true"></div>
+                <div class="comp-card-copy">
+                  <h3>Quiet Light</h3>
+                  <p class="companion-desc">Clear and minimal.</p>
+                  <p class="companion-plan"><span class="nowrap">Free ·</span> <span class="nowrap">Also in Premium</span></p>
+                </div>
               </li>
               <li class="companion-card companion-card--sun">
-                <h3>Quiet Sun</h3>
-                <p class="companion-desc">Radiant and warm.</p>
-                <p class="companion-plan">Premium</p>
+                <div class="comp-orb comp-orb--sun" aria-hidden="true"></div>
+                <div class="comp-card-copy">
+                  <h3>Quiet Sun</h3>
+                  <p class="companion-desc">Radiant and warm.</p>
+                  <p class="companion-plan">Premium</p>
+                </div>
               </li>
               <li class="companion-card companion-card--moon">
-                <h3>Quiet Moon</h3>
-                <p class="companion-desc">Soft and nurturing.</p>
-                <p class="companion-plan">Premium</p>
+                <div class="comp-orb comp-orb--moon" aria-hidden="true"></div>
+                <div class="comp-card-copy">
+                  <h3>Quiet Moon</h3>
+                  <p class="companion-desc">Soft and nurturing.</p>
+                  <p class="companion-plan">Premium</p>
+                </div>
               </li>
             </ul>
             <p class="companions-note">Free includes Quiet Light and one conversation.</p>
