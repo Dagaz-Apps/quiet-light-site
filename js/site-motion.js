@@ -49,46 +49,106 @@
     heads.forEach(function (h) { io.observe(h); });
   } else { heads.forEach(function (h) { h.classList.add("is-in"); }); }
 
-  /* 5 · Typing preview */
+  /* 5 · Typing preview — type in the composer, then settle into bubbles */
   var live = doc.querySelector(".typing-live");
   if (!live) return;
   var entryEl = live.querySelector(".typing-entry-text");
   var ctrl = doc.querySelector(".typing-control");
-  var FULL = entryEl.textContent;
-  var timer = null, state = "idle"; /* idle | typing | ended */
+  var pill = doc.querySelector(".phone-composer-pill");
+  var composerText = doc.querySelector(".composer-text");
+  var sendBtn = doc.querySelector(".phone-send");
+  var PLACE = "Write what's here...";
+  var FULL = entryEl ? entryEl.textContent : "";
+  var pauseTonight = FULL.indexOf("tonight.");
+  var pauseTired = FULL.indexOf("Tired,");
+  if (pauseTonight >= 0) pauseTonight += "tonight.".length;
+  if (pauseTired >= 0) pauseTired += "Tired,".length;
+  var timer = null, state = "idle"; /* idle | typing | sending | ended */
+
   function clear() { if (timer) { clearTimeout(timer); timer = null; } }
+  function blocked() {
+    return reduce || userPaused || root.classList.contains("motion-paused");
+  }
+  function setComposer(text, typing) {
+    if (composerText) composerText.textContent = typing ? text : PLACE;
+    if (pill) {
+      pill.classList.toggle("is-placeholder", !typing);
+      pill.classList.toggle("is-typing", !!typing);
+      pill.scrollLeft = typing ? pill.scrollWidth : 0;
+    }
+    if (sendBtn) {
+      sendBtn.classList.toggle("is-ready", !!typing);
+      if (!typing) sendBtn.classList.remove("is-press");
+    }
+  }
   function finish() {
-    clear(); state = "ended";
-    entryEl.textContent = FULL;
-    live.classList.add("is-started", "is-reply-in", "is-instant");
-    live.classList.remove("is-typing", "is-pre-reply");
+    clear();
+    state = "ended";
+    if (entryEl) entryEl.textContent = FULL;
+    setComposer(PLACE, false);
+    live.classList.add("is-started", "is-entry-in", "is-reply-in", "is-instant");
+    live.classList.remove("is-typing", "is-pre-reply", "is-pre-entry");
     if (ctrl) ctrl.textContent = "Play again";
   }
-  if (reduce || userPaused || !("IntersectionObserver" in window)) { finish(); if (ctrl && reduce) ctrl.hidden = true; return; }
-  function delay(ch) { return ch === "," ? 320 : ch === "." ? 650 : ch === " " ? 60 : 48; }
+  if (blocked() || !("IntersectionObserver" in window)) {
+    finish();
+    if (ctrl && reduce) ctrl.hidden = true;
+    if (reduce || !("IntersectionObserver" in window)) return;
+  }
+  function charDelay(i, ch) {
+    if (i === pauseTonight) return 480;
+    if (i === pauseTired) return 320;
+    return ch === " " ? 55 : 46;
+  }
   function play() {
-    clear(); state = "typing";
-    entryEl.textContent = "";
-    live.classList.remove("is-reply-in", "is-instant");
-    live.classList.add("is-started", "is-typing", "is-pre-reply");
+    if (blocked()) { finish(); return; }
+    clear();
+    state = "typing";
+    if (entryEl) entryEl.textContent = FULL;
+    live.classList.remove("is-reply-in", "is-entry-in", "is-instant");
+    live.classList.add("is-started", "is-pre-reply", "is-pre-entry");
+    setComposer("", true);
     if (ctrl) ctrl.textContent = "Show full text";
     var i = 0;
     (function step() {
+      if (blocked()) { finish(); return; }
       if (i < FULL.length) {
-        var ch = FULL.charAt(i++);
-        entryEl.textContent = FULL.slice(0, i);
-        timer = setTimeout(step, delay(ch));
+        i += 1;
+        setComposer(FULL.slice(0, i), true);
+        timer = setTimeout(step, charDelay(i, FULL.charAt(i - 1)));
       } else {
-        live.classList.remove("is-typing");
+        state = "sending";
         timer = setTimeout(function () {
-          live.classList.add("is-reply-in"); live.classList.remove("is-pre-reply");
-          state = "ended"; timer = null;
-          if (ctrl) ctrl.textContent = "Play again";
-        }, 700);
+          if (blocked()) { finish(); return; }
+          if (sendBtn) sendBtn.classList.add("is-press");
+          timer = setTimeout(function () {
+            if (blocked()) { finish(); return; }
+            if (sendBtn) sendBtn.classList.remove("is-press");
+            setComposer(PLACE, false);
+            live.classList.add("is-entry-in");
+            live.classList.remove("is-pre-entry");
+            timer = setTimeout(function () {
+              if (blocked()) { finish(); return; }
+              timer = setTimeout(function () {
+                if (blocked()) { finish(); return; }
+                live.classList.add("is-reply-in");
+                live.classList.remove("is-pre-reply");
+                state = "ended";
+                timer = null;
+                if (ctrl) ctrl.textContent = "Play again";
+              }, 550);
+            }, 280);
+          }, 120);
+        }, 350);
       }
     })();
   }
   if (ctrl) ctrl.addEventListener("click", function () { state === "ended" ? play() : finish(); });
+  if (btn) {
+    btn.addEventListener("click", function () {
+      if (userPaused || root.classList.contains("motion-paused")) finish();
+    });
+  }
   doc.addEventListener("visibilitychange", function () { if (doc.hidden && state !== "ended") finish(); });
   var seen = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting || state !== "idle") return;

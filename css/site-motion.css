@@ -52,6 +52,7 @@ html { scrollbar-gutter: stable; }
   align-self: flex-end;
   margin: 12px 0 0;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 12px;
   font: inherit;
   font-size: 0.82rem;
@@ -111,14 +112,41 @@ html.js.motion-ok .ql-rise.is-in {
 .typing-entry { padding: 2px 0; }
 .typing-reply { background: #F8F1E0; border-radius: 12px; padding: 10px 14px; }
 .typing-reply-name { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary, #57544E); margin-bottom: 2px; }
-.typing-entry-text { border-right: 1px solid transparent; padding-right: 1px; }
-.typing-live.is-typing .typing-entry-text { border-right-color: rgba(26, 26, 26, 0.6); }
 html.js.motion-ok .typing-live:not(.is-started) { visibility: hidden; }
-.typing-live.is-pre-reply .typing-reply { opacity: 0; transform: translateY(4px); }
-.typing-live.is-reply-in .typing-reply { opacity: 1; transform: none; transition: opacity 900ms var(--ease-arrive), transform 900ms var(--ease-arrive); }
-.typing-live.is-instant .typing-reply { transition: none; }
+html.js.motion-ok .typing-live.is-pre-entry .typing-entry {
+  opacity: 0;
+  transform: translateY(6px);
+}
+html.js.motion-ok .typing-live.is-entry-in .typing-entry {
+  opacity: 1;
+  transform: none;
+  transition: opacity 280ms ease-out, transform 280ms ease-out;
+}
+html.js.motion-ok .typing-live.is-pre-reply .typing-reply {
+  opacity: 0;
+  transform: translateY(6px);
+}
+html.js.motion-ok .typing-live.is-reply-in .typing-reply {
+  opacity: 1;
+  transform: none;
+  transition: opacity 450ms ease-out, transform 450ms ease-out;
+}
+html.js.motion-ok .typing-live.is-instant .typing-entry,
+html.js.motion-ok .typing-live.is-instant .typing-reply {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  visibility: visible;
+}
+html.motion-paused .typing-live .typing-entry,
+html.motion-paused .typing-live .typing-reply {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  visibility: visible !important;
+}
 .typing-control {
-  display: none; margin: 8px 0 0 -10px; min-height: 44px; padding: 0 10px;
+  display: none; margin: 8px 0 0 -10px; min-height: 44px; min-width: 44px; padding: 0 10px;
   font: inherit; font-size: 0.85rem; color: var(--accent, #7A6540); background: transparent; border: 0; border-radius: 8px; cursor: pointer;
 }
 html.js.motion-ok .typing-control { display: inline-flex; align-items: center; }
@@ -142,9 +170,9 @@ html.js.motion-ok .typing-control { display: inline-flex; align-items: center; }
   .ql-motion-toggle, html.js .ql-motion-toggle { display: none !important; }
   .ql-rise, html.js .ql-rise:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
   .typing-live { visibility: visible !important; }
+  .typing-live .typing-entry,
   .typing-live .typing-reply { opacity: 1 !important; transform: none !important; transition: none !important; }
   .typing-control, html.js .typing-control { display: none !important; }
-  .typing-entry-text { border-right-color: transparent !important; }
   .icon-aura .app-icon, .icon-aura img, .store-cta, .site-brand-icon { transition: none; }
   .icon-aura:hover .app-icon, .icon-aura:hover img, .site-brand:hover .site-brand-icon,
   .site-social-link:hover, .store-cta:hover, .whats-new-btn:hover { transform: none; }
