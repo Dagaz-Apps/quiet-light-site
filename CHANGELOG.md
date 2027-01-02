@@ -2,7 +2,20 @@
 
 Newest first. [Full history on the site →](https://quietlight.app/changelog/)
 
-## 1.5.0 · Latest · December 22, 2026
+## 1.5.1 · Latest · January 1, 2027
+
+**Earlier letters, a calmer garden, and an easier sit**
+
+- **Earlier letters** — Premium can open past Threads of Light from Memory Garden, and release a letter when you are ready.
+- **Memory Garden** — tap a phrase to start writing; nothing is sent until you send. One quiet Let go.
+- **Saved Passages** — long passages open with Read more, and fold back with Show less.
+- **Silence** — a simple back control when you are not in the sit.
+- **The journal** — the keyboard is easier to dismiss; past reflections open in the thread again (Premium).
+- **Easier to read** — VoiceOver, TalkBack, contrast, large text, and Reduce Motion.
+
+---
+
+## 1.5.0 · Update · December 22, 2026
 
 **A quieter home, words that stay, and a lock if you want one**
 

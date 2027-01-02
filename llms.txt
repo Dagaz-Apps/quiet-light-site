@@ -2,12 +2,17 @@
 
 > A quiet place to write what's on your mind — and be met, not managed. A calm AI companion for reflection. Quiet Light, Quiet Sun, Quiet Moon. Not a coach. Not a clinic. Not therapy, not a medical device, and not a substitute for professional care.
 
-Quiet Light (also called Quiet Light Illuminations) is made by Dagaz Apps LLC, an independent app studio organized in the State of Florida, United States. Current version: 1.5.0. Support: support@quietlight.app.
+Quiet Light (also called Quiet Light Illuminations) is made by Dagaz Apps LLC, an independent app studio organized in the State of Florida, United States. Current version: 1.5.1. Support: support@quietlight.app.
 
 It is free to download on the App Store (iOS) and Google Play (Android).
 
 ## Product
 
+- Earlier letters: Premium can open past Threads of Light from Memory Garden, and release a letter when ready
+- Memory Garden: tap a phrase to start writing; nothing is sent until you send; one quiet Let go
+- Saved Passages: long passages open with Read more and fold with Show less
+- Silence: a back control when you are not in the sit
+- The keyboard is easier to dismiss; past reflections open in the thread again (Premium)
 - Help one tap away uses the line for your country, and Find a Helpline everywhere else
 - Quiet Sun and Quiet Moon, more room each day and month, Memory Garden and Threads of Light
 - Memory Garden can stop gathering phrases
